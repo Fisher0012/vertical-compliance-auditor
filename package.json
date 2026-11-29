@@ -1,0 +1,11 @@
+{
+  "name": "vertical-compliance-auditor",
+  "version": "2.1.0",
+  "description": "医美·口腔·金融投放文案发前合规预审与保转化改写 AI Skill（12大类185条确定性规则 + 拆字归一化 + 15字否定科普防误杀）",
+  "license": "MIT",
+  "keywords": ["ai-skill", "agent-skills", "compliance", "xiaohongshu", "douyin", "medical-aesthetic", "dental", "finance", "openclaw", "claude-code"],
+  "openclaw": {
+    "type": "skill",
+    "category": "productivity"
+  }
+}
