@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_RULES = BASE_DIR / "rules_v2_1.json"
+DEFAULT_RULES = BASE_DIR / "rules_v2_2.json"
 
 ZERO_WIDTH_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff\u00ad]")
 CLAUSE_BREAKS = set("。！？!?\n；;")
@@ -292,7 +292,7 @@ def main():
     parser.add_argument("--file", type=str, help="Path to text file to audit")
     parser.add_argument("--eval", type=str, help="Path to JSONL dataset for eval")
     parser.add_argument("--rules", type=str, default=str(DEFAULT_RULES), help="Path to rules JSON")
-    parser.add_argument("--vertical", type=str, default="all", choices=["all", "aesthetic", "dental", "finance"])
+    parser.add_argument("--vertical", type=str, default="all", choices=["all", "general", "aesthetic", "dental", "finance", "beauty_health", "education"])
     parser.add_argument("--neg-window", type=int, default=15, help="Negation context window length")
     parser.add_argument("--json", action="store_true", help="Output raw JSON")
     args = parser.parse_args()
