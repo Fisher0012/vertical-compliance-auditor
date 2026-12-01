@@ -1,0 +1,106 @@
+[
+  {
+    "id": "gh-docs-v220",
+    "title": "README and Release v2.2.0 match the shipped 16-class / 235-rule repo",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": [
+      "Release v2.2.0 and tag v2.2.0 exist",
+      "PR #1 is squash-merged",
+      "main is 12d3963fb097e0495b96308e7d77e7648a0e5df6 (docs align)"
+    ],
+    "verified_at": "2026-12-01",
+    "commit_sha": "12d3963fb097e0495b96308e7d77e7648a0e5df6"
+  },
+  {
+    "id": "listing-coze-v220",
+    "title": "Coze store listing republished on the new product id",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": [
+      "Store URL https://www.coze.cn/store/agent/7713801396507803648 is the live product",
+      "Published 2026-11-30 22:29 by deniro, category 文本创作",
+      "Editor bot id 7713800881275863074 is unchanged; the old store URL that used the bot id 404s"
+    ],
+    "verified_at": "2026-11-30",
+    "commit_sha": null
+  },
+  {
+    "id": "listing-qianfan-v220",
+    "title": "Qianfan web demo and 实践案例 published with billing left off",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": [
+      "Demo https://appbuilder.baidu.com/s/QMQHIv0I is up (App ID 988bd00a-81c0-47ed-8d40-d2b056d12bcb, account shangshouxin)",
+      "已发布 v2 at 22:54 and 模板案例上架 22:56, categories 营销电商 / 媒体文娱",
+      "按量后付费 is not enabled"
+    ],
+    "verified_at": "2026-11-30",
+    "commit_sha": null
+  },
+  {
+    "id": "listing-skillhub-v220-package",
+    "title": "SkillHub doc-only package on the approved slug is public",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": [
+      "https://skillhub.cn/skills/user_181c0bff/prepublish-compliance-auditor is the approved slug",
+      "v2.2.0 package is approved and public; v2.2.1 short 4-bullet 概述 went live about 13:16 on 2026-12-01",
+      "Package stays stripped SKILL.md only: no WeChat, off-site prices, external URLs, or plaintext forbidden-ad examples"
+    ],
+    "verified_at": "2026-12-01",
+    "commit_sha": null
+  },
+  {
+    "id": "listing-skillhub-overview-v222",
+    "title": "SkillHub v2.2.2 long 概述 submitted; public page not confirmed yet",
+    "priority": "P0",
+    "status": "in_progress",
+    "acceptance_criteria": [
+      "Submitted 2026-12-01 15:26 Asia/Shanghai, HTTP 201, current package reused",
+      "Author dashboard shows 安全审核中 (预计 60 分钟)",
+      "Public page shows v2.2.2 and the Fisher-approved long 概述 (~4368 汉字, 8 sections)",
+      "Do not cancel or resubmit unless the scan fails"
+    ],
+    "verified_at": null,
+    "commit_sha": null
+  },
+  {
+    "id": "e2e-v220",
+    "title": "v2.2.0 incognito search and A/B/C where a try-run exists",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": [
+      "Search recorded for Coze, Qianfan, and SkillHub on 2026-12-01",
+      "Coze and Qianfan A/B/C passed on author accounts deniro and shangshouxin, not as stranger sessions",
+      "SkillHub has no online try-run, so A/B/C is N/A there"
+    ],
+    "verified_at": "2026-12-01",
+    "commit_sha": null
+  },
+  {
+    "id": "listing-xhs-draft",
+    "title": "Xiaohongshu draft listing",
+    "priority": "P2",
+    "status": "todo",
+    "acceptance_criteria": [
+      "Out of the v2.2.0 upgrade and E2E scope until Fisher asks",
+      "Any note is saved as a draft so Fisher can add covers and publish"
+    ],
+    "verified_at": null,
+    "commit_sha": null
+  },
+  {
+    "id": "listing-clawhub-skillssh",
+    "title": "ClawHub and Skills.sh listings",
+    "priority": "P2",
+    "status": "todo",
+    "acceptance_criteria": [
+      "Not listed as of 2026-12-01",
+      "https://clawhub.ai/Fisher0012 has no published skills",
+      "Not P0 unless Fisher asks"
+    ],
+    "verified_at": null,
+    "commit_sha": null
+  }
+]

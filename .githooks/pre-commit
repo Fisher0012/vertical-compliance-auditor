@@ -1,0 +1,4 @@
+#!/bin/sh
+# Block the commit when context_guard.py reports rot, schema, secret, or memory-sync errors.
+root=$(git rev-parse --show-toplevel) || exit 1
+exec python3 "$root/scripts/context_guard.py" "$root"
