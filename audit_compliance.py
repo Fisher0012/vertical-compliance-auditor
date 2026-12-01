@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track 1 Compliance Auditor v2.1 — Normalized offset-mapped rule engine + Negation Guard + Eval runner."""
+"""Track 1 Compliance Auditor v2.2 — Normalized offset-mapped rule engine + Negation Guard + Eval runner."""
 
 from __future__ import annotations
 
@@ -287,7 +287,7 @@ def format_report(text: str, res: dict) -> str:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Track 1 Vertical Compliance Auditor v2.1")
+    parser = argparse.ArgumentParser(description="Track 1 Vertical Compliance Auditor v2.2")
     parser.add_argument("--text", type=str, help="Inline text to audit")
     parser.add_argument("--file", type=str, help="Path to text file to audit")
     parser.add_argument("--eval", type=str, help="Path to JSONL dataset for eval")
