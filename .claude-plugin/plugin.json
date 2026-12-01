@@ -1,7 +1,7 @@
 {
   "name": "vertical-compliance-auditor",
-  "version": "2.1.0",
-  "description": "Medical aesthetic, dental, and finance pre-publish ad compliance auditor and conversion-preserving rewriter (185 deterministic rules + NFKC/space normalization + negation guard).",
+  "version": "2.2.0",
+  "description": "General social media anti-throttling + 5 high-regulation verticals (medical aesthetic, dental, finance, beauty/health, education) compliance pre-audit and conversion-preserving rewriter (16 groups / 235 rules + NFKC/space normalization + negation guard).",
   "author": {
     "name": "Fisher0012"
   }
