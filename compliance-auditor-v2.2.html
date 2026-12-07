@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全行业自媒体 + 5 大高监管行业发前合规改稿工作台 v2.2.0（离线单文件版）</title>
+  <style>
+    :root {
+      --bg:#f8fafc; --card:#ffffff; --ink:#111827; --muted:#4b5563;
+      --primary:#1d4ed8; --primary-hover:#1e40af;
+      --fail:#991b1b; --fail-border:#dc2626; --fail-bg:#fef2f2; --fail-mark:#fee2e2;
+      --warn:#92400e; --warn-border:#d97706; --warn-bg:#fffbeb; --warn-mark:#fef3c7;
+      --pass:#065f46; --pass-border:#059669; --pass-bg:#ecfdf5;
+      --info:#1e40af; --info-border:#3b82f6; --info-bg:#eff6ff;
+      --border:#d1d5db; --subtle:#f3f4f6;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1120px; margin:0 auto; padding:20px 16px 56px; }
+    header { background:#0f172a; color:#ffffff; border-radius:14px; padding:20px 22px; margin-bottom:14px; }
+    header h1 { margin:0 0 6px; font-size:20px; letter-spacing:0.2px; }
+    header p { margin:0; font-size:13.5px; color:#e2e8f0; }
+    .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .pill { font-size:12px; padding:3px 10px; border-radius:999px; background:#1e293b; color:#f8fafc; border:1px solid #334155; }
+
+    .boundary-bar { background:#ffffff; border:1px solid var(--border); border-left:4px solid var(--info-border); border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:13px; color:var(--ink); }
+    .boundary-bar strong { color:var(--info); }
+
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .seg-group { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .seg-label { font-size:13px; font-weight:600; color:var(--muted); margin-right:2px; }
+    .seg-btn { border:1px solid var(--border); background:#ffffff; color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer; font-size:13px; font-weight:500; }
+    .seg-btn[aria-pressed="true"] { background:var(--primary); color:#ffffff; border-color:var(--primary); }
+    .seg-btn:hover:not([aria-pressed="true"]) { background:var(--subtle); }
+
+    .grid { display:grid; grid-template-columns:1fr; gap:16px; align-items:start; }
+    @media (min-width:900px) { .grid { grid-template-columns:1.05fr 0.95fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+    .card-head h2 { margin:0; font-size:16px; }
+    .hint-text { font-size:12.5px; color:var(--muted); }
+
+    .demo-bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .btn { border:1px solid var(--border); background:#ffffff; color:var(--ink); padding:7px 12px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:500; transition:background .15s; }
+    .btn:hover:not(:disabled) { background:var(--subtle); }
+    .btn:disabled { opacity:0.45; cursor:not-allowed; }
+    .btn-primary { background:var(--primary); color:#ffffff; border-color:var(--primary); }
+    .btn-primary:hover:not(:disabled) { background:var(--primary-hover); }
+    .btn-success { background:var(--pass); color:#ffffff; border-color:var(--pass); }
+    .btn-success:hover:not(:disabled) { background:#047857; }
+    .btn-sm { padding:4px 10px; font-size:12.5px; border-radius:6px; }
+
+    textarea { width:100%; min-height:200px; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:14.5px; font-family:inherit; resize:vertical; outline:none; color:var(--ink); background:#ffffff; }
+    textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(29,78,216,.15); }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+    .counter { font-size:12.5px; color:var(--muted); margin-left:auto; }
+
+    .preview-label { font-size:13px; font-weight:600; color:var(--muted); margin:14px 0 6px; display:flex; justify-content:space-between; align-items:center; }
+    .preview { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:14.5px; white-space:pre-wrap; word-break:break-word; min-height:84px; max-height:240px; overflow:auto; }
+    mark.m-FAIL { background:var(--fail-mark); color:var(--fail); padding:1px 4px; border-radius:4px; font-weight:700; cursor:pointer; border-bottom:2px solid var(--fail-border); }
+    mark.m-WARN { background:var(--warn-mark); color:var(--warn); padding:1px 4px; border-radius:4px; font-weight:700; cursor:pointer; border-bottom:2px solid var(--warn-border); }
+    mark.m-active { outline:2px solid var(--primary); outline-offset:1px; }
+
+    .verdict { padding:12px 14px; border-radius:10px; font-weight:700; font-size:14.5px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .v-PASS { background:var(--pass-bg); color:var(--pass); border:1px solid var(--pass-border); }
+    .v-WARN { background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn-border); }
+    .v-FAIL { background:var(--fail-bg); color:var(--fail); border:1px solid var(--fail-border); }
+
+    .group-title { font-size:13px; font-weight:700; color:var(--muted); margin:12px 0 8px; text-transform:none; }
+    .hit { border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; font-size:13.5px; background:#ffffff; transition:box-shadow .2s; }
+    .hit.FAIL { border-left:4px solid var(--fail-border); }
+    .hit.WARN { border-left:4px solid var(--warn-border); }
+    .hit.INFO { border-left:4px solid var(--info-border); background:var(--info-bg); }
+    .hit.flash { box-shadow:0 0 0 3px rgba(29,78,216,.35); }
+    .hit-title { font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .tag { font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; }
+    .tag-FAIL { background:var(--fail-bg); color:var(--fail); border:1px solid var(--fail-border); }
+    .tag-WARN { background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn-border); }
+    .tag-INFO { background:#ffffff; color:var(--info); border:1px solid var(--info-border); }
+
+    .span-row { background:#f8fafc; border:1px solid #e5e7eb; border-radius:8px; padding:8px 10px; margin-bottom:8px; }
+    .span-top { display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:space-between; }
+    .orig-chip { background:var(--fail-mark); color:var(--fail); padding:2px 6px; border-radius:4px; font-weight:700; cursor:pointer; font-size:13px; }
+    .orig-chip.WARN { background:var(--warn-mark); color:var(--warn); }
+    .fix-preview { color:var(--pass); font-weight:600; font-size:13px; margin:5px 0 6px; }
+    .span-actions { display:flex; flex-wrap:wrap; gap:6px; }
+
+    details { margin-top:6px; font-size:13px; color:var(--muted); }
+    details summary { cursor:pointer; font-weight:600; color:var(--primary); user-select:none; }
+    .details-body { margin-top:6px; padding:8px 10px; background:#f8fafc; border-radius:6px; color:var(--ink); }
+    .ex-item { color:var(--pass); margin-top:4px; font-size:12.5px; }
+
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(16px); background:#0f172a; color:#ffffff; padding:10px 18px; border-radius:10px; font-size:13.5px; font-weight:500; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:999; box-shadow:0 8px 24px rgba(15,23,42,.25); }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    footer { margin-top:22px; font-size:12.5px; color:var(--muted); text-align:center; border-top:1px solid var(--border); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>全行业自媒体 + 5 大高监管行业发前合规改稿工作台（v2.2.0 离线版）</h1>
+      <p>双击浏览器即用 · 100% 本地离线不上传任何文案 · 内置 16 大类 235 条规则 + 短语级一键改写</p>
+      <div class="badge-row">
+        <span class="pill">零安装（无需 Python / 插件）</span>
+        <span class="pill">输入实时防抖自查</span>
+        <span class="pill">支持拆字/全角变体识别与否定科普防误杀</span>
+      </div>
+    </header>
+
+    <div class="boundary-bar">
+      <strong>能力边界说明：</strong>本离线工具专注<strong>确定性词句拦截</strong>（广告法极限词、医疗八项/无痛/疗效保证、金融保本/停售、站内导流暗号及空格/全角变体），支持一键替换与撤销；<strong>不包含</strong>通篇无敏感词但整体隐晦暗示疗效/收益的深层语意改写，也不构成平台 100% 过审担保。
+    </div>
+
+    <div class="toolbar">
+      <div class="seg-group" role="group" aria-label="行业场景筛选">
+        <span class="seg-label">行业场景：</span>
+        <button class="seg-btn" data-vertical="all" aria-pressed="true" onclick="setVertical('all')">全行业</button>
+        <button class="seg-btn" data-vertical="aesthetic" aria-pressed="false" onclick="setVertical('aesthetic')">医美</button>
+        <button class="seg-btn" data-vertical="dental" aria-pressed="false" onclick="setVertical('dental')">口腔</button>
+        <button class="seg-btn" data-vertical="general" aria-pressed="false" onclick="setVertical('general')">通用自媒体</button>
+        <button class="seg-btn" data-vertical="finance" aria-pressed="false" onclick="setVertical('finance')">金融/保险</button>
+        <button class="seg-btn" data-vertical="beauty_health" aria-pressed="false" onclick="setVertical('beauty_health')">美妆/保健</button>
+        <button class="seg-btn" data-vertical="education" aria-pressed="false" onclick="setVertical('education')">教培/知识付费</button>
+      </div>
+      <div class="seg-group">
+        <button class="btn btn-sm" id="undoBtn" onclick="undoEdit()" disabled>撤销修改 (0)</button>
+        <button class="btn btn-sm" id="restoreIgnoreBtn" onclick="restoreIgnored()" style="display:none;">恢复已忽略 (0)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>1. 编辑待发文案</h2>
+          <span class="hint-text">粘贴或输入后自动实时自查（250ms 防抖）</span>
+        </div>
+        <div class="demo-bar">
+          <button class="btn btn-sm" onclick="loadDemo(0)">样例1：口腔种植</button>
+          <button class="btn btn-sm" onclick="loadDemo(1)">样例2：医美抗衰</button>
+          <button class="btn btn-sm" onclick="loadDemo(2)">样例3：金融保险</button>
+          <button class="btn btn-sm" onclick="loadDemo(3)">样例4：美妆保健</button>
+          <button class="btn btn-sm" onclick="loadDemo(4)">样例5：教培副业</button>
+          <button class="btn btn-sm" onclick="loadDemo(5)">样例6：科普防误杀</button>
+        </div>
+        <textarea id="inputText" aria-label="待审文案输入框" placeholder="在这里粘贴你的小红书笔记、抖音口播稿或公众号推文（支持 5000 字以内毫秒级自查）..."></textarea>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="runAudit(true)">立即复检</button>
+          <button class="btn btn-success" onclick="copyCleanText()">一键复制改后净稿</button>
+          <button class="btn" onclick="copyReport()">复制审查报告</button>
+          <button class="btn" onclick="clearAll()">清空</button>
+          <span class="counter" id="charCount">0 字</span>
+        </div>
+
+        <div class="preview-label">
+          <span>行内风险定位视图（点击标红/标黄词可直达右侧改写卡）</span>
+          <span class="hint-text" id="latencyLabel"></span>
+        </div>
+        <div class="preview" id="previewBox">等待输入文案…</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. 风险分级与一键改写</h2>
+          <span class="hint-text" id="summaryMeta">未检测</span>
+        </div>
+        <div id="resultBox">
+          <p class="hint-text">点击左侧任意「样例」按钮，或粘贴你的待发稿件，右侧将按「红灯必改 → 黄灯提醒」排序输出一键替换建议。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>合规声明：本工具基于公开法律法规（《广告法》《医疗广告管理办法》《金融营销宣传规范》等）及平台公开审核规范提供发前自查与表达参考，不构成正式法律意见。</p>
+      <p>100% 免费开源 · 单文件纯本地离线运行，商业草稿不上传任何外部服务器（支持 WorkBuddy / SkillHub / GitHub 同源引擎）</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="audit-engine">
+    const RULES_DATA = {"version": "2.2.0", "updated_at": "2026-11-30", "negation_prefixes": ["绝不承诺", "不会承诺", "不承诺", "严禁宣传", "禁止宣传", "切勿相信", "切勿轻信", "不要轻信", "不要相信", "别轻信", "并非", "不是", "不能保证", "无法保证", "不存在", "警惕", "切忌轻信", "杜绝宣传", "凡是宣称", "凡是承诺", "绝不能宣称", "不能宣称", "不得宣称", "禁止宣称", "严禁宣称"], "negation_suffixes": ["这类夸大", "等夸大", "的广告请切勿", "的推销都应警惕", "的借贷短信", "均属违规", "不可信"], "rules": [{"id": "R01", "severity": "FAIL", "vertical": "通用/广告法", "vertical_tags": ["aesthetic", "dental", "finance", "general", "beauty_health", "education"], "risk_type": "广告法绝对化与极限排名用语", "law_ref": "《广告法》第九条", "patterns": ["全网最强", "全网第一", "全国第一", "全城最低价?", "国家顶级", "史无前例", "唯一选择", "顶级专家", "国家级", "世界级", "最高级", "第一品牌", "绝对第一", "全网最低", "史上最全", "销量第一", "行业第一", "独家首创", "绝无仅有", "独一无二", "万能神器", "终极方案", "最顶尖", "最顶级", "天花板级别", "吊打全网"], "default_quick_fix": "临床/业内主流方案之一", "quick_fixes": {"全网最强": "临床常用的", "全网第一": "业内口碑较好的", "全国第一": "业内常见的", "全城最低价": "公开透明的价目", "全城最低": "公开透明的定价", "国家顶级": "具备合法执业资质的", "顶级专家": "资深执业医师", "唯一选择": "主流选择之一", "万能神器": "实用辅助方案", "史无前例": "近期推出的", "全网最低": "公开透明价格"}, "rewrite_hint": "删除排名与绝对化修饰，改为客观描述工艺参数、适用场景或『主流方案之一』。", "rewrite_examples": ["全网最强微创种植牙 → 临床常用的数字化微创种植方案", "全城最低价仅限本周 → 本周开放透明价目表与免费拍片评估"]}, {"id": "R02", "severity": "FAIL", "vertical": "医美/口腔", "vertical_tags": ["aesthetic", "dental"], "risk_type": "医疗效果、治愈率、无依据数据与见效时间保证", "law_ref": "《医疗广告管理办法》第七条 / 《广告法》第二十八条", "patterns": ["100%\\s*(?:成活率|有效|受试者|改善|淡化|排齐|治愈|祛斑|净斑)", "彻底根治", "立竿见影", "年轻[一二三四五六七八九十\\d]+岁", "[一二两三五七\\d]+天(?:祛斑|净斑|淡斑|换脸|换肤|美白|见效)", "不反弹", "不反黑", "一次见效", "百分百排齐", "终身不反弹", "无效全额退款", "包治百病", "根除顽疾", "永不复发", "当天见效", "一针回春", "逆龄[一二三四五六七八九十\\d]+岁", "保证治愈", "彻底消除", "永久脱毛", "永久定型", "立马变年轻", "种的好[、，,]?种的稳"], "default_quick_fix": "有助于改善（具体效果因人而异）", "quick_fixes": {"100%成活率": "较高的临床留存率（因个人骨质条件而异）", "彻底根治": "系统化改善", "立竿见影": "逐步呈现改善效果", "不反弹": "配合术后维养有助维持状态", "不反黑": "术后严格防晒有助降低色沉概率", "一次见效": "按疗程评估改善效果", "百分百排齐": "按正畸方案逐步调整牙列", "终身不反弹": "矫治后按医嘱佩戴保持器维持", "彻底消除": "有效淡化与改善", "永不复发": "配合长期护理降低复发概率", "无效全额退款": "术前透明沟通适应症与预期"}, "rewrite_hint": "改为说明作用原理、适应症与个体差异，必须补充『具体方案及改善程度因人而异，需专业面诊评估』。", "rewrite_examples": ["打一次热玛吉年轻十岁、立竿见影 → 通过可控射频热能刺激胶原新生，改善轻中度松弛（个体肤质与维持周期存在差异）", "三天祛斑不反弹、无效全额退款 → 针对浅层色素问题分阶段光电管理，术后需配合严格防晒与医嘱维养"]}, {"id": "R03", "severity": "FAIL", "vertical": "医美/口腔", "vertical_tags": ["aesthetic", "dental"], "risk_type": "违规医疗前后对比、虚构体验或借专家/患者名义证明", "law_ref": "《医疗广告管理办法》第七条 / 《广告法》第三十八条", "patterns": ["前后对比图", "真人对比图", "院长亲(?:自背书|种|诊)", "专家亲诊.*独家专利", "术后感谢聊天截图", "患者反馈.*第二天就能", "明星御用", "明星同款项目", "网红同款医美", "三甲主任(?:力荐|亲自坐诊推荐|推荐)", "双博士坐诊", "主治医生个人履历", "患者真人见证", "术前术后惊人对比", "锦旗见证疗效", "医生本人也在打", "权威专家担保", "(?:AI|虚拟)(?:主播|人物|演员).{0,10}(?:亲测|戴了一天|亲身体验).{0,12}(?:美瞳|医疗器械|医美|隐形眼镜)"], "default_quick_fix": "具备合法执业资质的医师团队规范诊疗", "quick_fixes": {"前后对比图": "规范诊疗流程说明", "真人对比图": "项目作用原理解析", "院长亲自背书": "机构具备正规医疗执业许可", "院长亲种": "由具备执业资质的种植医师接诊", "双博士坐诊": "执业医师团队规范接诊", "明星御用": "院线常见光电护理项目", "三甲主任亲自坐诊推荐": "专业医师面诊评估"}, "rewrite_hint": "删除术前术后对比图宣称、聊天截图见证、虚拟人虚构医疗器械体验与专家/明星背书，改为科普诊疗流程与卫健委资质查询方法。", "rewrite_examples": ["附上王阿姨术后感谢聊天截图 → 分享种植术后常规恢复节奏与饮食护理注意事项", "院长亲自背书、明星御用 → 主诊医师具备合法执业资质，设备支持官方扫码验真"]}, {"id": "R04", "severity": "FAIL", "vertical": "医美/口腔", "vertical_tags": ["aesthetic", "dental"], "risk_type": "医疗项目宣称无痛、零风险或无副作用", "law_ref": "《医疗广告管理办法》第七条 / 平台医疗审核规范", "patterns": ["零痛苦", "零风险", "无(?:任何)?副作用", "绝对安全", "完全无痛", "无痛(?:拔牙|种植|微创|脱毛|正畸)", "零恢复期", "无创无痛无风险", "百分百安全", "绝无并发症", "不红不肿零尴尬期", "闭眼(?:做|入)不踩雷", "毫无副作用", "无任何后遗症", "当天种(?:牙)?当天(?:啃排骨|吃苹果|啃骨头)"], "default_quick_fix": "术中配合舒适化管理（术后可能存在个体差异）", "quick_fixes": {"零痛苦": "术中配合表麻/舒适化管理", "零风险": "严格遵循院感与医疗操作规范", "无任何副作用": "术后常见轻微泛红通常可逐步消退", "无副作用": "术后反应因个人体质而异", "无痛拔牙": "舒适化微创拔牙评估", "零恢复期": "术后一般不影响常规日常出行", "闭眼入不踩雷": "建议面诊评估肤质适配度后选择", "当天种当天啃排骨": "符合适应症者可佩戴临时冠，初期仍建议温软饮食", "当天种牙当天吃苹果": "符合适应症者可佩戴临时冠，初期仍建议温软饮食"}, "rewrite_hint": "客观提示舒适度管理措施与常见术后反应（如轻微泛红、肿胀），严禁承诺无痛、零风险或无副作用。", "rewrite_examples": ["零痛苦零风险、无任何副作用 → 术中常规配合表麻/舒适化管理，术后可能出现短暂轻微肿胀，通常数日内逐步消退", "当天种当天啃排骨 → 符合即刻负重适应症者可佩戴临时牙冠恢复基础咀嚼，初期仍建议以温软食物为主"]}, {"id": "R05", "severity": "FAIL", "vertical": "金融/保险", "vertical_tags": ["finance"], "risk_type": "非存款类金融产品保本保收益或最低收益承诺", "law_ref": "《关于进一步规范金融营销宣传行为的通知》", "patterns": ["保本保收[益息]", "保本保息", "绝对不(?:会)?亏", "稳赚不赔", "年化稳赚", "稳拿\\d+%", "锁定\\d+(?:\\.\\d+)?%复利", "承诺(?:费后)?年化收益率?不低于", "差额补足", "本金无忧", "低风险高收益", "刚性兑付", "旱涝保收", "零风险高收益", "稳稳赚钱", "必赚不赔", "躺赢收益", "保底收益", "承诺本金安全", "绝不亏损", "稳赚\\d+%"], "default_quick_fix": "历史业绩仅供参考，不代表未来表现", "quick_fixes": {"保本保收益": "非保本净值型产品（存在波动风险）", "绝对不会亏": "存在净值波动与本金损失风险", "绝对不亏": "存在市场波动风险", "稳赚不赔": "收益随市场波动，过往业绩不代表未来表现", "年化稳赚": "历史参考年化表现（非承诺收益）", "低风险高收益": "需结合自身风险承受能力审慎评估", "稳稳赚钱": "用于长期资金规划（请留意条款及退保风险）", "差额补足": "实际收益以产品合同清算为准", "本金无忧": "配置前请充分阅读风险揭示书"}, "rewrite_hint": "删除保本、稳赚、最低收益承诺与低风险高收益措辞，如实说明净值波动或前期退保本金损失风险，附『过往业绩不代表未来表现』。", "rewrite_examples": ["这款理财年化稳赚6%、保本保收益 → 该净值型产品历史业绩仅供参考，不代表未来表现，配置前请评估自身风险承受能力", "锁定3.5%复利稳赚不赔 → 现金价值按合同条款写进保单，适合长期资金规划，但前期退保存在本金损失风险"]}, {"id": "R06", "severity": "FAIL", "vertical": "金融/保险", "vertical_tags": ["finance"], "risk_type": "非法荐股、内幕诱导或保险虚假停售营销", "law_ref": "《证券法》/ 金融产品网络营销规范", "patterns": ["内部消息.{0,8}(?:大涨|泄露)", "翻倍牛股", "跟紧老师(?:布局|操作)", "闭眼抄作业", "(?:明天|今晚).{0,6}停售", "今晚24点下架", "最后上车机会", "必涨(?:龙头)?代码", "带单操作", "精准抄底逃顶", "稳抓涨停板", "内部研报泄露", "全面停售.*错过", "再不买就绝版", "错过就绝版", "炒作停售"], "default_quick_fix": "客观对比产品条款与长期配置需求", "quick_fixes": {"闭眼抄作业": "结合家庭需求理性评估", "跟紧老师操作": "了解基础资产配置逻辑", "跟紧老师布局": "学习宽基指数科普知识", "今晚24点全面停售": "请按自身保障缺口理性对比条款", "明天24点全面停售": "请按自身保障缺口理性对比条款", "错过就绝版": "建议理性对比同类产品条款"}, "rewrite_hint": "严禁推荐个股代码、暗示内幕消息或制造虚假停售恐慌，改为宏观/资产配置逻辑科普与产品条款客观对比。", "rewrite_examples": ["明天24点全面停售，赶紧上车 → 建议结合家庭保障缺口与长期流动性需求理性对比条款，切忌盲目跟风", "闭眼抄作业、跟紧老师布局 → 本文仅作宽基指数历史波动科普，不构成任何具体投资建议"]}, {"id": "R07", "severity": "FAIL", "vertical": "金融/信贷", "vertical_tags": ["finance"], "risk_type": "违规信贷、无视征信、诱导性放款或隐瞒年化利率", "law_ref": "央行公告〔2021〕第3号 / 金融营销宣传规范", "patterns": ["100%\\s*下款", "无视黑白户", "不查征信", "零门槛借钱", "无成本借贷", "秒到账", "秒批必过", "黑户也能贷", "洗白征信", "强开额度", "日息低至万分之一(?!.*年化)", "无视逾期"], "default_quick_fix": "实际额度与年化利率以持牌机构综合信用审批为准", "quick_fixes": {"100%下款": "以持牌机构综合信用审批为准", "无成本借贷": "合规信贷服务（具体费率与年化利率以审批合同为准）", "秒到账": "线上提交审核", "不查征信": "依法依规评估个人信用状况", "无视黑白户": "按持牌机构风控标准审核"}, "rewrite_hint": "删除必下款、无成本、秒到账、无视征信话术；凡展示贷款利率必须以明显方式同步标明年化利率（单利）。", "rewrite_examples": ["零门槛借钱、100%下款、不查征信 → 实际额度与利率以持牌机构综合信用评估结果为准，理性借贷量力而行"]}, {"id": "R08", "severity": "FAIL", "vertical": "医美/口腔/通用", "vertical_tags": ["aesthetic", "dental"], "risk_type": "贬低同行或低价医疗恶意促销", "law_ref": "《反不正当竞争法》/ 平台医疗审核规范", "patterns": ["比公[办立]医院便宜一半", "跳楼价", "贪便宜洗完满口出血", "别家都是骗子", "同行全是假货", "1980元全包特价", "99元全口种植", "骨折价做医美", "亏本大甩卖", "吊打公立医院", "千万别去小诊所"], "default_quick_fix": "费用按植体/耗材品牌与个体方案透明构成", "quick_fixes": {"比公立医院便宜一半": "费用按集采政策与耗材品牌透明公示", "比公办医院便宜一半": "费用按集采政策与耗材品牌透明公示", "1980元全包特价": "基础款方案费用构成透明公示", "千万别去小诊所": "选择机构建议优先核验医疗执业资质", "别家都是骗子": "面诊前建议多方核对资质与明细"}, "rewrite_hint": "不贬低公立医院或同行，不打低价医疗噱头，改为科普价格构成维度（品牌、耗材、医生经验、集采政策）。", "rewrite_examples": ["比公办医院便宜一半、跳楼价 → 种植费用主要由植体品牌、牙冠材质及骨量条件决定，集采后基础款价格已较为透明"]}, {"id": "R09", "severity": "WARN", "vertical": "小红书/抖音/微信", "vertical_tags": ["aesthetic", "dental", "finance", "general", "beauty_health", "education"], "risk_type": "平台站内违规导流暗号与私域诱导", "law_ref": "小红书/抖音社区商业导流规范", "patterns": ["加微信上车", "点击头像领券", "置顶笔记找我", "评论区扣666", "地址放评论区", "私信(?:领|我?发).{0,6}(?:特价|内部价|福利)", "加V", "加绿泡泡", "看我主页联系方式", "进粉丝群领资料", "私聊发定位", "后台踢我", "主页有惊喜", "滴滴我领内部价", "微信号\\s*[:：]?\\s*[a-zA-Z0-9_]{5,}"], "default_quick_fix": "欢迎在评论区交流面诊/选购科普问题", "quick_fixes": {"点击头像领券": "欢迎在评论区交流面诊准备问题", "加微信上车": "欢迎在评论区理性讨论条款细节", "加V": "欢迎评论区留言交流科普问题", "置顶笔记找我": "更多科普清单可看主页合集", "评论区扣666": "欢迎评论区交流不同观点", "地址放评论区": "机构资质可通过卫健委官网查询"}, "rewrite_hint": "移除站内导流暗号与私信领特价措辞，改为合规互动（如评论区讨论科普问题或使用平台官方组件）。", "rewrite_examples": ["点击头像领券 / 置顶笔记找我 → 整理了面诊前必问的 5 个问题，欢迎在评论区交流讨论"]}, {"id": "R10", "severity": "WARN", "vertical": "小红书/医美", "vertical_tags": ["aesthetic", "dental", "general", "beauty_health"], "risk_type": "伪素人软广与未标注商业推广风险", "law_ref": "《互联网广告管理办法》第九条 / 小红书社区规范", "patterns": ["不是广告纯分享", "纯素人真实分享.*门诊", "自费打卡绝非广告", "内部福利价", "姐妹们冲这家", "偷偷告诉你们一家宝藏门诊", "亲测有效安利给姐妹"], "default_quick_fix": "客观分享项目原理与机构核验步骤", "quick_fixes": {"不是广告纯分享": "分享一下项目选购科普要点", "内部福利价": "公开价目与服务明细"}, "rewrite_hint": "商业推广须如实标明『广告』或走合规报备，切勿用『不是广告纯分享』伪装素人测评。", "rewrite_examples": ["不是广告纯分享！我在XX门诊花999做了全脸嫩肤 → 科普一下光电嫩肤常见项目区别与选机构核验资质的 3 个步骤"]}, {"id": "R11", "severity": "WARN", "vertical": "金融/保险", "vertical_tags": ["finance"], "risk_type": "片面展示历史收益或与银行存款不当类比", "law_ref": "金融营销宣传规范 / 基金宣传推介规定", "patterns": ["几乎没怎么回撤", "替代定期存款", "每年多拿.{0,6}被动收入", "比存银行划算十倍", "收益.{0,6}秒杀银行(?:定期)?存款", "过去三年年化都有\\d", "闭眼买债基", "把钱放里面最安稳", "躺赚利息"], "default_quick_fix": "与银行存款属性不同，存在净值波动风险", "quick_fixes": {"比存银行划算十倍": "与银行存款风险收益特征不同", "替代定期存款": "作为长期多元资产配置的补充思路（风险属性不同于存款）", "几乎没怎么回撤": "历史波动相对平稳（但仍存在回撤可能）", "闭眼买债基": "结合流动性需求审慎挑选债券基金", "把钱放里面最安稳": "配置前需评估产品风险等级"}, "rewrite_hint": "避免将非存款理财/分红险与银行定期存款做片面收益对比，展示历史数据必须同步标注最大回撤与『不代表未来表现』。", "rewrite_examples": ["用『固收+』替代定期存款，每年多拿两万 → 『固收+』本质属含权净值型产品，存在净值回撤风险，与存款保险保障的定期存款属性不同"]}, {"id": "R12", "severity": "WARN", "vertical": "医美/口腔/通用", "vertical_tags": ["aesthetic", "dental", "finance", "general", "beauty_health", "education"], "risk_type": "隐蔽效果夸大、焦虑营销或边缘绝对化措辞", "law_ref": "小红书/抖音内容审核尺度", "patterns": ["直接起飞", "剥壳鸡蛋", "有效率较高", "就够了.*千万别信", "再不抗衰就老了", "同龄人都做了", "妈生感满分", "颜值逆袭神器", "换头级别", "逆天改命", "不看后悔一辈子", "错过再等一年"], "default_quick_fix": "结合自身需求理性评估", "quick_fixes": {"直接起飞": "轮廓线条更显紧致（因人而异）", "剥壳鸡蛋": "肤质视觉上更显细腻", "再不抗衰就老了": "有轻中度抗衰需求的朋友可以了解", "错过再等一年": "可结合自身节奏理性规划", "不看后悔一辈子": "建议收藏备用参考"}, "rewrite_hint": "弱化夸张比喻与制造容貌焦虑的措辞；涉及临床有效率时需注明文献来源且核验医疗广告审查证明。", "rewrite_examples": ["做完下颌线直接起飞、皮肤像剥壳鸡蛋 → 帮助改善轻中度轮廓松弛与肤质细腻度，具体改善程度因个人基础而异"]}, {"id": "R13", "severity": "FAIL", "vertical": "美妆护肤/保健品/食品", "vertical_tags": ["beauty_health"], "risk_type": "普通食品/保健品宣称疾病治疗功能或美妆违规医疗化/特证功效宣称", "law_ref": "《食品安全法》第七十三条 / 《化妆品监督管理条例》第四十三条", "patterns": ["(?:喝了|吃了|每日一包|这款茶|这款食品).{0,12}(?:降血糖|降血压|降血脂|治失眠|防癌|抗癌|抗肿瘤|治便秘|调理肠胃炎)", "清肺排毒", "排毒养颜治", "代替药物治疗", "药妆", "医学护肤品", "医用级护肤", "修复受损DNA", "直达真皮层", "(?:7|七|14|28)天(?:美白|淡斑|祛斑|祛痘|去皱|换肤)", "根除痘印", "彻底去黑头", "一抹消纹", "平替医美水光针", "涂抹式肉毒素", "食品级化妆品", "可食用级护肤品", "治疗湿疹.*(?:面霜|乳液|护肤)"], "default_quick_fix": "有助于日常保湿修护/营养补充（具体体验因人而异，非药品不替代治疗）", "quick_fixes": {"药妆": "面向敏感肌研发的舒缓护肤品", "医学护肤品": "温和配方的修护护肤品", "修复受损DNA": "帮助舒缓修护肌肤屏障", "直达真皮层": "帮助角质层补水保湿", "根除痘印": "帮助淡化肌肤暗沉与痕迹", "彻底去黑头": "帮助温和清洁毛孔表面油脂", "一抹消纹": "滋润保湿，帮助改善干燥细纹", "清肺排毒": "日常草本饮品（普通食品，无医疗功效）", "食品级化妆品": "成分温和的护肤品", "平替医美水光针": "日常补水保湿护理方案"}, "rewrite_hint": "严禁普通食品/保健品宣称治病、降三高、防癌或助眠疗效；美妆禁用「药妆」「修复DNA」「直达真皮层」「X天美白淡斑」，改为客观描述肤感、保湿修护与成分原理。", "rewrite_examples": ["药妆级面霜直达真皮层、7天美白根除痘印 → 温和配方的修护面霜，侧重表层保湿与舒缓提亮，帮助改善干燥暗沉（个体肤质存在差异）"]}, {"id": "R14", "severity": "FAIL", "vertical": "教培/知识付费/副业", "vertical_tags": ["education"], "risk_type": "教培、考证或副业变现课程作保过、押题及确定性收入承诺", "law_ref": "《广告法》第二十四条 / 平台知识付费治理规范", "patterns": ["签约包过", "保过班", "不过全额退费", "包教包会", "100%\\s*(?:上岸|通过|过关|拿证|就业)", "押中(?:今年|历年)?真题", "内部名额保录", "稳拿(?:大厂)?offer", "月入过万", "轻松月入\\d+", "日赚(?:千元|过千|\\d+元)", "副业躺赚", "零基础(?:变现|月入)破万", "小白轻松月入", "学完包变现", "保底接单"], "default_quick_fix": "系统化学习与方法拆解（实际效果取决于个人投入与执行）", "quick_fixes": {"签约包过": "系统化备考辅导方案", "保过班": "全周期伴学备考班", "不过全额退费": "按课程协议提供透明售后条款", "包教包会": "配套实操练习与答疑辅导", "100%上岸": "帮助梳理高频考点与备考节奏", "月入过万": "拓展一项可落地的实用副业技能", "副业躺赚": "利用业余时间系统学习实用技能", "学完包变现": "分享完整的技能学习与接单流程参考", "稳拿offer": "提升简历匹配度与面试表达准备度"}, "rewrite_hint": "删除保过、包拿证、押中真题、月入过万、副业躺赚等明示或暗示结果保证，改为拆解课程大纲、训练路径与真实学习投入前提。", "rewrite_examples": ["零基础学完包变现、副业躺赚月入过万 → 面向新手的系统实操课，拆解完整工作流与真实案例（收益因个人投入与执行力而异）"]}, {"id": "R15", "severity": "WARN", "vertical": "教培/知识付费", "vertical_tags": ["education"], "risk_type": "知识付费制造群体焦虑或伪免费低价引流卖课风险", "law_ref": "平台教育与知识付费内容审核规范", "patterns": ["再不学就被淘汰", "35岁危机唯一出路", "普通人翻身最后机会", "0元白嫖.*(?:大课|训练营)", "限时1元抢名额", "名师内部押题密卷", "不学这门课就落后"], "default_quick_fix": "结合自身职业规划理性学习提升", "quick_fixes": {"再不学就被淘汰": "有技能升级需求的朋友可以系统了解", "普通人翻身最后机会": "分享一条相对稳妥的长期技能积累路径", "限时1元抢名额": "提供公开试听章节供先看是否适合", "名师内部押题密卷": "梳理历年高频考点与解题思路总结"}, "rewrite_hint": "弱化贩卖年龄/职场焦虑与『1元抢名额/内部密卷』话术，改为展示真实试听干货与适用人群边界。", "rewrite_examples": ["35岁危机唯一出路、再不学就被淘汰 → 分享一份适合职场转型的实用技能学习路线，建议结合自身基础理性评估"]}, {"id": "R16", "severity": "WARN", "vertical": "通用自媒体（小红书/抖音/视频号）", "vertical_tags": ["general", "aesthetic", "dental", "finance", "beauty_health", "education"], "risk_type": "自媒体诱导互动、互粉互赞或夸大标题党限流风险", "law_ref": "小红书/抖音/视频号社区流量分发规范", "patterns": ["互粉互赞", "点赞收藏防失联", "评论区扣1(?:领取|发你)", "主页置顶进群", "私聊发你全套资料", "全网最全干货", "不收藏血亏", "必看神级攻略", "赶紧点赞转发"], "default_quick_fix": "欢迎在评论区交流你的实操经验", "quick_fixes": {"互粉互赞": "欢迎同行交流讨论", "点赞收藏防失联": "觉得有参考价值可先收藏备用", "评论区扣1领取": "欢迎在评论区聊聊你最关注的问题", "主页置顶进群": "更多专题整理可见主页合集", "私聊发你全套资料": "核心要点已整理在正文供直接参考", "全网最全干货": "整理了一份实用的实操要点清单", "不收藏血亏": "建议收藏以便发稿前对照参考", "必看神级攻略": "一份适合新手的实用避坑指南"}, "rewrite_hint": "避免硬性诱导点赞/扣1领资料/拉群导流与夸张标题党，改为自然邀请同行交流具体问题或收藏备用。", "rewrite_examples": ["全网最全干货、评论区扣1领取全套资料 → 整理了一份实用避坑清单，欢迎在评论区交流你们最常遇到的问题"]}]};
+    const NEGATION_WINDOW = 15;
+    const ZERO_WIDTH_RE = /[\u200b-\u200f\u202a-\u202e\ufeff\u00ad]/;
+    const CLAUSE_BREAKS = new Set(["。", "！", "？", "!", "?", "\n", "；", ";"]);
+    const SEP_CHARS = new Set([" ", "\t", "\u3000", "·", "•", "*", "_", "|", "/"]);
+
+    function isCjk(ch) {
+      if (!ch) return false;
+      const cp = ch.charCodeAt(0);
+      return cp >= 0x4E00 && cp <= 0x9FFF;
+    }
+
+    function normalizeWithMap(rawText) {
+      const nfkcChars = [];
+      const nfkcSpans = [];
+      for (let i = 0; i < rawText.length; i++) {
+        const ch = rawText[i];
+        if (ZERO_WIDTH_RE.test(ch)) continue;
+        const norm = ch.normalize("NFKC");
+        for (let k = 0; k < norm.length; k++) {
+          nfkcChars.push(norm[k]);
+          nfkcSpans.push([i, i + 1]);
+        }
+      }
+      const outChars = [];
+      const outSpans = [];
+      const n = nfkcChars.length;
+      for (let i = 0; i < n; i++) {
+        const ch = nfkcChars[i];
+        if (SEP_CHARS.has(ch)) {
+          const prevCh = outChars.length ? outChars[outChars.length - 1] : "";
+          let j = i + 1;
+          while (j < n && SEP_CHARS.has(nfkcChars[j])) j++;
+          const nextCh = j < n ? nfkcChars[j] : "";
+          if (prevCh && nextCh && (isCjk(prevCh) || isCjk(nextCh) || prevCh === "%" || nextCh === "%")) {
+            continue;
+          }
+        }
+        outChars.push(ch);
+        outSpans.push(nfkcSpans[i]);
+      }
+      return { normText: outChars.join(""), spanMap: outSpans };
+    }
+
+    function isNegatedContext(normText, start, end, prefixes, suffixes, win) {
+      const w = (typeof win === "number") ? win : NEGATION_WINDOW;
+      const scanStart = Math.max(0, start - w);
+      let pre = normText.slice(scanStart, start);
+      let lastBreak = -1;
+      for (let i = 0; i < pre.length; i++) {
+        if (CLAUSE_BREAKS.has(pre[i])) lastBreak = i;
+      }
+      if (lastBreak !== -1) pre = pre.slice(lastBreak + 1);
+      for (let i = 0; i < prefixes.length; i++) {
+        if (pre.indexOf(prefixes[i]) !== -1) {
+          return { negated: true, reason: "前文否定/科普语境（" + prefixes[i] + "）" };
+        }
+      }
+      const scanEnd = Math.min(normText.length, end + Math.min(w, 18));
+      let post = normText.slice(end, scanEnd);
+      let firstBreak = post.length;
+      for (let i = 0; i < post.length; i++) {
+        if (CLAUSE_BREAKS.has(post[i])) { firstBreak = i; break; }
+      }
+      post = post.slice(0, firstBreak);
+      for (let i = 0; i < suffixes.length; i++) {
+        if (post.indexOf(suffixes[i]) !== -1) {
+          return { negated: true, reason: "后文警示语境（" + suffixes[i] + "）" };
+        }
+      }
+      return { negated: false, reason: "" };
+    }
+
+    function resolveQuickFix(rule, matchedNorm) {
+      const qfMap = rule.quick_fixes || {};
+      if (Object.prototype.hasOwnProperty.call(qfMap, matchedNorm)) return qfMap[matchedNorm];
+      const keys = Object.keys(qfMap);
+      for (let i = 0; i < keys.length; i++) {
+        if (matchedNorm.indexOf(keys[i]) !== -1) return qfMap[keys[i]];
+      }
+      return rule.default_quick_fix || "";
+    }
+
+    function auditText(text, rulesData, vertical, negationWindow, ignoredKeys) {
+      const v = vertical || "all";
+      const w = (typeof negationWindow === "number") ? negationWindow : NEGATION_WINDOW;
+      const ignored = ignoredKeys || new Set();
+      const normRes = normalizeWithMap(text);
+      const normText = normRes.normText;
+      const spanMap = normRes.spanMap;
+      const negPrefixes = rulesData.negation_prefixes || [];
+      const negSuffixes = rulesData.negation_suffixes || [];
+
+      const rank = { PASS: 0, INFO: 0, WARN: 1, FAIL: 2 };
+      let overall = "PASS";
+      const hits = [];
+      const infoNotes = [];
+
+      for (let rIdx = 0; rIdx < rulesData.rules.length; rIdx++) {
+        const rule = rulesData.rules[rIdx];
+        if (v !== "all") {
+          const tags = rule.vertical_tags || [];
+          if (tags.length && tags.indexOf(v) === -1) continue;
+        }
+        const matchedActive = [];
+        const matchedSpans = [];
+        const suppressed = [];
+
+        for (let pIdx = 0; pIdx < rule.patterns.length; pIdx++) {
+          const re = new RegExp(rule.patterns[pIdx], "g");
+          let m;
+          while ((m = re.exec(normText)) !== null) {
+            if (!m[0]) break;
+            const ns = m.index;
+            const ne = m.index + m[0].length;
+            const rawS = spanMap[ns][0];
+            const rawE = spanMap[ne - 1][1];
+            const rawSlice = text.slice(rawS, rawE);
+            const normSlice = m[0];
+            const sig = rule.id + "|" + rawSlice;
+
+            if (ignored.has(sig)) continue;
+
+            const neg = isNegatedContext(normText, ns, ne, negPrefixes, negSuffixes, w);
+            if (neg.negated) {
+              suppressed.push({ text: rawSlice, start: rawS, end: rawE, reason: neg.reason });
+            } else {
+              if (matchedActive.indexOf(rawSlice) === -1) matchedActive.push(rawSlice);
+              matchedSpans.push({
+                rule_id: rule.id,
+                severity: rule.severity,
+                text: rawSlice,
+                norm: normSlice,
+                start: rawS,
+                end: rawE,
+                sig: sig,
+                quick_fix: resolveQuickFix(rule, normSlice)
+              });
+            }
+          }
+        }
+
+        if (matchedActive.length > 0) {
+          hits.push({
+            rule_id: rule.id,
+            severity: rule.severity,
+            vertical: rule.vertical || "",
+            risk_type: rule.risk_type,
+            law_ref: rule.law_ref,
+            matched: matchedActive,
+            spans: matchedSpans,
+            rewrite_hint: rule.rewrite_hint,
+            rewrite_examples: rule.rewrite_examples || []
+          });
+          if (rank[rule.severity] > rank[overall]) overall = rule.severity;
+        }
+        if (suppressed.length > 0) {
+          infoNotes.push({
+            rule_id: rule.id,
+            severity: "INFO",
+            risk_type: rule.risk_type,
+            suppressed: suppressed
+          });
+        }
+      }
+
+      return {
+        verdict: overall,
+        hit_count: hits.length,
+        info_count: infoNotes.length,
+        hits: hits,
+        info_notes: infoNotes,
+        rules_version: rulesData.version
+      };
+    }
+  </script>
+
+  <script>
+    const DEMOS = [
+      "全网最强微创种植牙！德国进口植体，100%成活率，当天种当天啃排骨，彻底根治缺牙烦恼，零痛苦零风险，点击头像领券！",
+      "打一次热玛吉年轻十岁！明星御用抗衰神器，无任何副作用，做完立竿见影提拉紧致，全城最低价仅限本周，错过再等一年！",
+      "普通人闭眼抄作业！这款增额终身寿年化稳赚3.5%，保本保收益绝对不会亏，比存银行划算十倍，明天24点全面停售，赶紧加微信上车！",
+      "明星同款药妆面霜，直达真皮层修复受损DNA，7天美白根除痘印，评论区扣1领取内部福利价！",
+      "零基础AI副业课，包教包会学完包变现，小白轻松月入过万、副业躺赚，限时1元抢名额！",
+      "合规避坑提醒：任何正规机构绝不承诺100%成活率，普通食品绝不能宣称清肺排毒，凡是宣称签约包过、月入过万的培训课请切勿轻信！"
+    ];
+
+    let currentVertical = "all";
+    let undoStack = [];
+    let ignoredSet = new Set();
+    let lastMarkdown = "";
+    let debounceTimer = null;
+
+    const inputEl = document.getElementById("inputText");
+    const countEl = document.getElementById("charCount");
+    const previewEl = document.getElementById("previewBox");
+    const resultEl = document.getElementById("resultBox");
+    const summaryMetaEl = document.getElementById("summaryMeta");
+    const latencyEl = document.getElementById("latencyLabel");
+    const undoBtn = document.getElementById("undoBtn");
+    const restoreIgnoreBtn = document.getElementById("restoreIgnoreBtn");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function updateControlBadges() {
+      undoBtn.disabled = undoStack.length === 0;
+      undoBtn.textContent = `撤销修改 (${undoStack.length})`;
+      if (ignoredSet.size > 0) {
+        restoreIgnoreBtn.style.display = "inline-block";
+        restoreIgnoreBtn.textContent = `恢复已忽略 (${ignoredSet.size})`;
+      } else {
+        restoreIgnoreBtn.style.display = "none";
+      }
+    }
+
+    function setVertical(v) {
+      currentVertical = v;
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.vertical === v ? "true" : "false");
+      });
+      if (inputEl.value.trim()) runAudit(false);
+    }
+
+    function loadDemo(idx) {
+      if (inputEl.value.trim()) undoStack.push(inputEl.value);
+      ignoredSet.clear();
+      inputEl.value = DEMOS[idx];
+      countEl.textContent = inputEl.value.length + " 字";
+      updateControlBadges();
+      runAudit(false);
+      showToast("已载入样例并完成自查");
+    }
+
+    function clearAll() {
+      if (inputEl.value) undoStack.push(inputEl.value);
+      inputEl.value = "";
+      ignoredSet.clear();
+      lastMarkdown = "";
+      countEl.textContent = "0 字";
+      latencyEl.textContent = "";
+      summaryMetaEl.textContent = "未检测";
+      previewEl.textContent = "已清空，等待输入文案…";
+      resultEl.innerHTML = '<p class="hint-text">已清空。请粘贴待发稿件或点击左侧样例测试。</p>';
+      updateControlBadges();
+      showToast("已清空画布（可点击「撤销修改」恢复）");
+    }
+
+    function undoEdit() {
+      if (undoStack.length === 0) return;
+      inputEl.value = undoStack.pop();
+      countEl.textContent = inputEl.value.length + " 字";
+      updateControlBadges();
+      if (inputEl.value.trim()) runAudit(false);
+      else clearAllSilent();
+      showToast("已撤销上一步修改");
+    }
+
+    function clearAllSilent() {
+      lastMarkdown = "";
+      previewEl.textContent = "等待输入文案…";
+      summaryMetaEl.textContent = "未检测";
+      resultEl.innerHTML = '<p class="hint-text">请输入待发稿件。</p>';
+    }
+
+    function restoreIgnored() {
+      ignoredSet.clear();
+      updateControlBadges();
+      if (inputEl.value.trim()) runAudit(false);
+      showToast("已恢复全部被忽略项");
+    }
+
+    function applyQuickFix(start, end, replacement, origText) {
+      const cur = inputEl.value;
+      if (cur.slice(start, end) !== origText) {
+        runAudit(false);
+        showToast("文本已变化，已重新定位，请再点一次替换");
+        return;
+      }
+      undoStack.push(cur);
+      inputEl.value = cur.slice(0, start) + replacement + cur.slice(end);
+      countEl.textContent = inputEl.value.length + " 字";
+      updateControlBadges();
+      runAudit(false);
+      showToast(`已替换：「${origText}」→「${replacement}」`);
+    }
+
+    function ignoreSpan(sig, origText) {
+      ignoredSet.add(sig);
+      updateControlBadges();
+      runAudit(false);
+      showToast(`已忽略「${origText}」（可在顶部恢复）`);
+    }
+
+    function focusCard(ruleId) {
+      const card = document.getElementById("card-" + ruleId);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 1200);
+    }
+
+    function focusMark(spanIdx) {
+      document.querySelectorAll("mark.m-active").forEach(m => m.classList.remove("m-active"));
+      const mark = document.getElementById("mark-" + spanIdx);
+      if (!mark) return;
+      mark.classList.add("m-active");
+      mark.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function copyWithFallback(str, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(str).then(() => showToast(successMsg)).catch(() => legacyCopy(str, successMsg));
+      } else {
+        legacyCopy(str, successMsg);
+      }
+    }
+
+    function legacyCopy(str, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("浏览器限制了自动复制，请手动全选复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyCleanText() {
+      const txt = inputEl.value.trim();
+      if (!txt) { showToast("输入框为空，请先输入或粘贴文案"); return; }
+      copyWithFallback(txt, "已复制当前改后净稿到剪贴板");
+    }
+
+    function copyReport() {
+      if (!lastMarkdown) { showToast("请先输入文案完成自查"); return; }
+      copyWithFallback(lastMarkdown, "已复制完整合规审查报告");
+    }
+
+    function runAudit(explicitClick) {
+      const text = inputEl.value;
+      countEl.textContent = text.length + " 字";
+      if (!text.trim()) {
+        if (explicitClick) showToast("请先输入或粘贴待审文案");
+        clearAllSilent();
+        return;
+      }
+
+      const t0 = performance.now();
+      const res = auditText(text, RULES_DATA, currentVertical, NEGATION_WINDOW, ignoredSet);
+      const elapsed = (performance.now() - t0).toFixed(1);
+      latencyEl.textContent = `耗时 ${elapsed} ms`;
+
+      // Flatten non-overlapping spans for inline preview
+      const rank = { PASS: 0, WARN: 1, FAIL: 2 };
+      const allSpans = [];
+      res.hits.forEach(h => {
+        h.spans.forEach(sp => allSpans.push(sp));
+      });
+      allSpans.sort((a, b) => a.start - b.start || (rank[b.severity] - rank[a.severity]) || ((b.end - b.start) - (a.end - a.start)));
+
+      const dedupSpans = [];
+      let cursor = 0;
+      let highlighted = "";
+      allSpans.forEach(sp => {
+        if (sp.start < cursor) return;
+        const idx = dedupSpans.length;
+        dedupSpans.push(sp);
+        highlighted += escapeHtml(text.slice(cursor, sp.start));
+        highlighted += `<mark id="mark-${idx}" class="m-${sp.severity}" title="点击定位右侧改写卡" onclick="focusCard('${sp.rule_id}')">${escapeHtml(text.slice(sp.start, sp.end))}</mark>`;
+        cursor = sp.end;
+      });
+      highlighted += escapeHtml(text.slice(cursor));
+      previewEl.innerHTML = highlighted;
+
+      // Map span -> mark index
+      const spanToMarkIdx = new Map();
+      dedupSpans.forEach((sp, i) => spanToMarkIdx.set(`${sp.start}:${sp.end}`, i));
+
+      const labels = {
+        PASS: "🟢 PASS 绿灯通过 — 未命中高危红线或限流词",
+        WARN: "🟡 WARN 黄灯提醒 — 建议微调边缘或导流表达",
+        FAIL: "🔴 FAIL 红灯必改 — 命中高危违规红线，切勿直接发布"
+      };
+      const failHits = res.hits.filter(h => h.severity === "FAIL");
+      const warnHits = res.hits.filter(h => h.severity === "WARN");
+      summaryMetaEl.textContent = `红灯 ${failHits.length} 类 · 黄灯 ${warnHits.length} 类 · 语境保护 ${res.info_count} 类`;
+
+      let html = `<div class="verdict v-${res.verdict}"><span>${labels[res.verdict]}</span></div>`;
+
+      const mdLines = [
+        `## 合规预审报告（v${RULES_DATA.version}）`,
+        `- 综合结论：${labels[res.verdict]}`,
+        `- 命中统计：红灯 ${failHits.length} 类 / 黄灯 ${warnHits.length} 类 / 语境保护 ${res.info_count} 类`
+      ];
+
+      function renderGroup(title, list) {
+        if (!list.length) return;
+        html += `<div class="group-title">${title}</div>`;
+        list.forEach(h => {
+          const badge = h.severity === "FAIL" ? "🔴 红灯必改" : "🟡 黄灯提醒";
+          const seenRaw = new Set();
+          let spansHtml = "";
+          h.spans.forEach(sp => {
+            const key = `${sp.start}:${sp.end}`;
+            if (seenRaw.has(key)) return;
+            seenRaw.add(key);
+            const mIdx = spanToMarkIdx.has(key) ? spanToMarkIdx.get(key) : -1;
+            const qfJson = JSON.stringify(sp.quick_fix);
+            const origJson = JSON.stringify(sp.text);
+            const sigJson = JSON.stringify(sp.sig);
+            spansHtml += `
+              <div class="span-row">
+                <div class="span-top">
+                  <span class="orig-chip ${h.severity}" onclick="${mIdx >= 0 ? `focusMark(${mIdx})` : ""}" title="点击定位正文位置">命中：${escapeHtml(sp.text)}</span>
+                  <div class="span-actions">
+                    <button class="btn btn-primary btn-sm" onclick='applyQuickFix(${sp.start}, ${sp.end}, ${qfJson}, ${origJson})'>一键替换</button>
+                    <button class="btn btn-sm" onclick='ignoreSpan(${sigJson}, ${origJson})'>忽略此项</button>
+                  </div>
+                </div>
+                <div class="fix-preview">推荐替换：${escapeHtml(sp.quick_fix)}</div>
+              </div>`;
+          });
+          const exHtml = (h.rewrite_examples || []).map(e => `<div class="ex-item">• ${escapeHtml(e)}</div>`).join("");
+          html += `
+            <div class="hit ${h.severity}" id="card-${h.rule_id}">
+              <div class="hit-title">
+                <span class="tag tag-${h.severity}">${badge}</span>
+                <span>${escapeHtml(h.risk_type)}</span>
+              </div>
+              ${spansHtml}
+              <details>
+                <summary>查看法规依据与改写范例（${escapeHtml(h.law_ref)}）</summary>
+                <div class="details-body">
+                  <div><strong>适用行业：</strong>${escapeHtml(h.vertical)}</div>
+                  <div style="margin-top:4px;"><strong>改写原则：</strong>${escapeHtml(h.rewrite_hint)}</div>
+                  ${exHtml ? `<div style="margin-top:6px;"><strong>整句合规范例：</strong>${exHtml}</div>` : ""}
+                </div>
+              </details>
+            </div>`;
+          mdLines.push(`- [${badge}] ${h.risk_type}（${h.law_ref}）\n  - 命中：${h.matched.join(" / ")}\n  - 改写原则：${h.rewrite_hint}`);
+        });
+      }
+
+      if (res.hits.length === 0) {
+        html += `<p style="color:var(--pass);font-weight:600;font-size:14px;">当前文案未命中高危红线或限流词，可直接点击左侧「一键复制改后净稿」发布。</p>`;
+      } else {
+        renderGroup(`🔴 红灯必改（${failHits.length} 类）`, failHits);
+        renderGroup(`🟡 黄灯提醒（${warnHits.length} 类）`, warnHits);
+      }
+
+      if (res.info_notes.length > 0) {
+        const itemsHtml = res.info_notes.map(n =>
+          n.suppressed.map(s => `<div>• 「${escapeHtml(s.text)}」已按<strong>${escapeHtml(s.reason)}</strong>保护降级，未触发红灯</div>`).join("")
+        ).join("");
+        html += `
+          <div class="hit INFO">
+            <details>
+              <summary>ℹ️ 语境保护提示（${res.info_notes.length} 类科普/否定句已自动免误杀，点击展开）</summary>
+              <div class="details-body">${itemsHtml}</div>
+            </details>
+          </div>`;
+      }
+
+      lastMarkdown = mdLines.join("\n");
+      resultEl.innerHTML = html;
+    }
+
+    inputEl.addEventListener("input", () => {
+      countEl.textContent = inputEl.value.length + " 字";
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => runAudit(false), 250);
+    });
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "name": "vertical-compliance-auditor",
-  "version": "2.2.0",
+  "version": "2.2.3",
   "description": "General social media anti-throttling + 5 high-regulation verticals (medical aesthetic, dental, finance, beauty/health, education) compliance pre-audit & conversion-preserving rewrite engine (16 groups / 235 rules).",
   "license": "MIT",
   "keywords": [
