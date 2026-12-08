@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track 1 Compliance Auditor v2.1 — Normalized offset-mapped rule engine + Negation Guard + Eval runner."""
+"""Track 1 Compliance Auditor v2.2.3 — Normalized offset-mapped 235-rule engine + 15-char Negation Guard + Quick-Fix & Eval runner."""
 
 from __future__ import annotations
 
@@ -259,7 +259,27 @@ def run_eval(dataset_path: Path, rules_data: dict, negation_window: int = 15) ->
     return 0 if passed == total else 1
 
 
-def format_report(text: str, res: dict) -> str:
+def apply_quick_fixes(text: str, res: dict) -> str:
+    """Apply non-overlapping phrase-level quick fixes from audit results to produce a clean draft."""
+    spans: list[dict] = []
+    for h in res.get("hits", []):
+        for sp in h.get("spans", []):
+            if sp.get("quick_fix"):
+                spans.append(sp)
+    spans.sort(key=lambda s: (int(s["start"]), -(int(s["end"]) - int(s["start"]))))
+    filtered: list[dict] = []
+    last_end = -1
+    for sp in spans:
+        if int(sp["start"]) >= last_end:
+            filtered.append(sp)
+            last_end = int(sp["end"])
+    out = text
+    for sp in reversed(filtered):
+        out = out[: int(sp["start"])] + str(sp["quick_fix"]) + out[int(sp["end"]) :]
+    return out
+
+
+def format_report(text: str, res: dict, include_quick_fix: bool = False) -> str:
     icon = {
         "PASS": "🟢 PASS（绿灯安全）",
         "WARN": "🟡 WARN（黄灯限流风险）",
@@ -276,24 +296,36 @@ def format_report(text: str, res: dict) -> str:
         lines.append("\n### 风险明细与改写建议")
         for i, h in enumerate(res["hits"], 1):
             badge = "🔴" if h["severity"] == "FAIL" else "🟡"
+            qf_list = list(dict.fromkeys(sp.get("quick_fix", "") for sp in h.get("spans", []) if sp.get("quick_fix")))
             lines.append(
                 f"{i}. {badge} **{h['risk_type']}**（依据：{h['law_ref']}）\n"
                 f"   - 命中原文：`{'` / `'.join(h['matched'])}`\n"
                 f"   - 改写原则：{h['rewrite_hint']}"
             )
+            if qf_list:
+                lines.append("   - 推荐短语替换：" + "；".join(f"`{q}`" for q in qf_list[:3]))
             if h["rewrite_examples"]:
                 lines.append("   - 合规改写范例：" + "；".join(h["rewrite_examples"]))
+    if res.get("info_notes"):
+        lines.append("\n### 语境保护放行明细（15 字否定科普窗口 · 防误杀）")
+        for note in res["info_notes"]:
+            for sp in note.get("suppressed", []):
+                lines.append(f"- 🔵 `{sp['text']}` → {sp['reason']}，已自动降级保护免误杀")
+    if include_quick_fix and res["hits"]:
+        lines.append("\n### 短语级一键替换净稿（可直接复核或继续深度润色）")
+        lines.append(apply_quick_fixes(text, res))
     return "\n".join(lines)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Track 1 Vertical Compliance Auditor v2.1")
+    parser = argparse.ArgumentParser(description="Track 1 Vertical Compliance Auditor v2.2.3 (16 groups / 235 rules)")
     parser.add_argument("--text", type=str, help="Inline text to audit")
     parser.add_argument("--file", type=str, help="Path to text file to audit")
     parser.add_argument("--eval", type=str, help="Path to JSONL dataset for eval")
     parser.add_argument("--rules", type=str, default=str(DEFAULT_RULES), help="Path to rules JSON")
     parser.add_argument("--vertical", type=str, default="all", choices=["all", "general", "aesthetic", "dental", "finance", "beauty_health", "education"])
     parser.add_argument("--neg-window", type=int, default=15, help="Negation context window length")
+    parser.add_argument("--quick-fix", action="store_true", help="Include phrase-level quick-fixed clean draft in output")
     parser.add_argument("--json", action="store_true", help="Output raw JSON")
     args = parser.parse_args()
 
@@ -311,10 +343,12 @@ def main():
         sys.exit(2)
 
     res = audit_text(text, rules_data, vertical=args.vertical, negation_window=args.neg_window)
+    if args.quick_fix:
+        res["quick_fixed_text"] = apply_quick_fixes(text, res)
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(format_report(text, res))
+        print(format_report(text, res, include_quick_fix=args.quick_fix))
 
 
 if __name__ == "__main__":

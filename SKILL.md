@@ -1,5 +1,7 @@
 ---
-name: vertical-compliance-auditor
+slug: prepublish-compliance-auditor
+displayName: 内容营销发前合规自查与改写助手
+name: prepublish-compliance-auditor
 description: 通用自媒体防限流与五大高监管行业（医美/口腔/金融保险/美妆保健/教培副业）发前合规自查与保转化改写引擎（v2.2.3）。内置 16 大类 235 条确定性 Python 规则、拆字/全角归一化与 15 字否定科普防误杀机制，48 条真实公开罚单盲测 100% 检出 / 0% 误报，免费开源并附带单文件离线 HTML 网页工作台。
 version: 2.2.3
 summary: 发稿前 1 分钟本地排雷！235 条确定性规则拦极限词、拆字暗语与 5 大高监管红线，15 字否定科普 0 误杀，支持 WorkBuddy 对话自查与单文件离线 HTML 网页版免费用。
@@ -25,7 +27,7 @@ tags:
   6. `education`：教培考证、知识付费与副业变现合规
 
 ## 核心工作流（100% 本地零外联执行）
-1. **先跑确定性规则引擎**：执行 `python3 audit_compliance.py --text "<待审文案>" --vertical <all|general|aesthetic|dental|finance|beauty_health|education>`（或 `--file <路径>`）。
+1. **先跑确定性规则引擎**：执行 `python3 audit_compliance.py --text "<待审文案>" --vertical <all|general|aesthetic|dental|finance|beauty_health|education> --quick-fix`（或 `--file <路径>`）。
    - 自动执行 NFKC 全半角归一与词内干扰空格/符号清洗（穿透 `全 网 最 强`、`１００％有效` 等绕过变体）；
    - 自动启用 **15 字分句否定窗口**，识别「绝不承诺 / 切勿轻信 / 严禁宣传」等正规避坑科普语境并自动免误杀。
 2. **输出分级诊断**：按 `FAIL`（红灯必改）/ `WARN`（黄灯限流）/ `INFO`（否定语境保护降级）/ `PASS`（绿灯安全）展示命中原文、法规依据与短语级推荐替换表达。
